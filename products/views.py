@@ -1,5 +1,6 @@
 from django.shortcuts import render
 from django.views.decorators.csrf import csrf_exempt
+from .services.productService import productService
 from django.http import JsonResponse
 import json
 
@@ -12,7 +13,12 @@ def store(request):
         # 2. Estrae i parametri title e description
         name = data.get("name")
         description = data.get("description")
-        price = data.get("price")
+        price = data.get("price") 
+
+        if not description:
+            description = productService.generate_product_description(product_name=name)  # Generate description if not provided
+        else:
+            description = data.get('description')  # Use the provided description if available
         
         # 3. Salva nel database con l'ORM di Django
         # product = Product.objects.create(

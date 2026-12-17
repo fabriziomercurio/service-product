@@ -9,18 +9,22 @@ https://docs.djangoproject.com/en/5.2/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
-
+import os 
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+SECRET_KEY = os.environ.get("SECRET_KEY")
+
+if not SECRET_KEY: 
+    raise ValueError("SECRET_KEY not configured!")
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-w^5@3yy^c-c9_jqz-y+!m+9-t3#+6sc3zcq618!mw-5!cdc%fi'
+# SECRET_KEY = 'django-insecure-w^5@3yy^c-c9_jqz-y+!m+9-t3#+6sc3zcq618!mw-5!cdc%fi'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -80,14 +84,25 @@ WSGI_APPLICATION = 'config.wsgi.application'
 #     }
 # } 
 
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.postgresql', # <-- Verifica che sia questo
+#         'NAME': 'db_product',
+#         'USER': 'admin',
+#         'PASSWORD': 'root',
+#         'HOST': 'db',
+#         'PORT': '5432',
+#     }
+# } 
+
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.postgresql', # <-- Verifica che sia questo
-        'NAME': 'db_product',
-        'USER': 'admin',
-        'PASSWORD': 'root',
-        'HOST': 'db',
-        'PORT': '5432',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': os.getenv('DATABASE_NAME'),
+        'USER': os.getenv('DATABASE_USERNAME'),
+        'PASSWORD': os.getenv('DATABASE_PASSWORD'),
+        'HOST': os.getenv('DATABASE_HOST'),
+        'PORT': os.getenv('DATABASE_PORT'),
     }
 }
 
