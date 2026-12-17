@@ -1,0 +1,9 @@
+### CREATE PRODUCT
+POST http://localhost:8000/api/product/store/
+Content-Type: application/json
+
+{
+    "name": "samsung s26",
+    "price":655.00, 
+    "description":"The Samsung Galaxy S26 is a cutting-edge smartphone that combines sleek design with powerful performance. Featuring a stunning AMOLED display, it delivers vibrant colors and deep contrasts for an immersive viewing experience. Equipped with the latest processor and ample RAM, the S26 ensures smooth multitasking and lightning-fast app launches. Capture every moment in stunning detail with its advanced camera system, which includes multiple lenses for versatile photography. With long-lasting battery life and fast charging capabilities, the Samsung Galaxy S26 keeps you connected throughout the day. Experience innovation at your fingertips with this flagship device."
+}

@@ -8,4 +8,27 @@ services:
       - .:/app
     environment:
       - PYTHONDONTWRITEBYTECODE=1
-      - PYTHONUNBUFFERED=1
+      - PYTHONUNBUFFERED=1 
+
+  db:
+    image: postgres:17
+    container_name: postgres_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DATABASE_NAME}
+      POSTGRES_USER: ${DATABASE_USERNAME}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
+    ports:
+      - "5432:${DATABASE_PORT}"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d db_product"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    env_file:
+     - .env 
+
+volumes: 
+  postgres_data:
