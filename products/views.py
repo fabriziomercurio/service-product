@@ -7,25 +7,17 @@ import json
 @csrf_exempt
 def store(request):
     if request.method == 'POST':
-        # 1. Converte la stringa JSON in un dizionario Python
-        # data = json.loads(request.body) 
         
-        # 2. Estrae i parametri title e description
         name = request.POST.get("name")
         description = request.POST.get("description")
         price = request.POST.get("price") 
+        keywords = request.POST.get("keywords")
 
         if not description:
-            description = productService.generate_product_description(product_name=name)  # Generate description if not provided
+            description = productService.generate_product_description(product_name=name,keywords=keywords)  # Generate description if not provided
         else:
             description = request.POST.get('description')  # Use the provided description if available
         
-        # 3. Salva nel database con l'ORM di Django
-        # product = Product.objects.create(
-        #     title=title,
-        #     description=description
-        # ) 
-
         from .models import Product
         product = Product(name=name, description=description, price=price)
         product.save()

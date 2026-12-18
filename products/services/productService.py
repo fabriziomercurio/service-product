@@ -4,7 +4,7 @@ from google.genai import types
 
 class productService:
     @staticmethod
-    def generate_product_description(product_name):
+    def generate_product_description(product_name,keywords):
         # retry managed 
         client = genai.Client( # It reads automatically GEMINI_API_KEY in the environment             
             http_options=types.HttpOptions(
@@ -17,6 +17,12 @@ class productService:
                 )
             )
         )
+
+        # keywords = ["rosso","sottile","economico"]
+       
+        keywords_str = ", ".join(keywords)
+
+        print('sono qui',keywords)
 
         approaches = [
             "Concentrati sui benefici pratici che il prodotto offre.",
@@ -49,6 +55,7 @@ class productService:
         - Produci una descrizione originale, non un semplice elenco di parole chiave.
         - Varia la struttura delle frasi e dei paragrafi.
         - Non iniziare sempre con il nome del prodotto.
+        - Inserisci almeno una volta il nome del prodotto {product_name}
         - Evita aperture abusate come "Scopri", "Ideale per", "Perfetto per".
         - Non utilizzare formule commerciali generiche.
         - Alterna descrizioni informative, emozionali e orientate ai benefici.
@@ -56,6 +63,7 @@ class productService:
         - Non ripetere inutilmente il nome del prodotto.
         - Non inventare caratteristiche non presenti nei dati.
         - Non utilizzare sempre lo stesso schema narrativo.
+        - Includi in modo naturale queste caratteristiche tecniche {keywords_str}
 
         Lunghezza indicativa: 100-160 parole.
         """
